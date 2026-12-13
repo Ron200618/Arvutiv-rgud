@@ -23,7 +23,7 @@ Ressursiplaneerimine (Capacity Planning):
 Checkmk joonistab graafikuid ajalooliste andmete põhjal.
 Näide: Sa näed, et veebiserveri koormus kasvab igal kuul 10%. See aitab otsustada, millal on vaja lisada rohkem RAM-i või protsessorivõimsust.
 Tsentraliseeritud ülevaade:
-Selle asemel, et logida sisse kümnesse erinevasse serverisse ja kontrollida neid käsurealt (htop, df -h), näeb administraator kogu infra tervist ühel töölaual (Dashboard).
+Selle asemel, et logida sisse kümnesse erinevasse serverisse ja kontrollida neid käsurealt (`htop`, `df -h`), näeb administraator kogu infra tervist ühel töölaual (Dashboard).
 Miks me monitoorime Nginxi ja MariaDB-d?
 
 Selles laboris paigaldame Checkmk agendi, et jälgida kahte konkreetset teenust:

@@ -5,6 +5,13 @@
 # Küsimus 1: Mida teeb host_key_checking = False?
 Vastus: See rida keelab SSH-võtmete kontrollimise (Known Hosts).
 
+Seadistusfailis `ansible.cfg` näeb see välja nii:
+
+```ini
+[defaults]
+host_key_checking = False
+```
+
 ● Miks see kasulik on? Tavaliselt küsib SSH esmakordsel ühendumisel: "Are you sure you want
 to continue connecting (yes/no)?".
 Automaatika puhul (nagu Ansible) jääks protsess siinkohal

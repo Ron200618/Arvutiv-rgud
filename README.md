@@ -1,50 +1,42 @@
-# Arvutivõrgud — portfoolio
+# Arvutivõrgud — CV-portfoolio
 
-Kogumik arvutivõrkude kursuse/laborite materjale (dokumentatsioon + vastused + ekraanipildid). Fookus on OSI mudeli mõistmisel ja praktilisel võrguteenuste seadistamisel, eelkõige **pfSense**, **Checkmk**, **Graylog** ja **Ansible** abil.
+See portfoolio koondab arvutivõrkude teooriat ja praktilisi laboritöid. Materjalid käsitlevad pfSense tulemüüri ja võrguteenuste seadistamist, Checkmk monitooringut, Graylogi logihaldust, Ansible automatiseerimist ning OSI mudelit.
 
-## Mida see repositoorium sisaldab?
+## Teemad
 
-### 1) Teooria: OSI mudel (kordamine)
-- **Füüsiline kiht (L1):** bittide edastus meediumil, signaalimine, ribalaius vs kiirus, latentsus, läbilaskevõime (throughput), IEEE standardid (802.3/802.11), T568A/T568B.
-- **Andmelüli kiht (L2):** Etherneti kaadrid, **MAC-aadressid**, ainuedastus/leviedastus/multiedastus, lüliti (switch) töö (MAC-tabel), cut-through vs store-and-forward, leviedastus-domeen.
-- **Võrgukiht (L3):** **IPv4**, paketipäis (lähte-/sihtaadress, TTL, kontrollsumma, protokoll), **MTU**, unicast/multicast/broadcast aadressid, **NAT**, vaikelüüs (default gateway), ARP, marsruutimistabelid (staatiline vs dünaamiline).
-- **Transpordikiht (L4):** **TCP vs UDP**, TCP sessiooni loomine (3-sammuline „handshake”), portide vahemikud ja tuntud pordid (nt 22/53/80/443).
-- **Sessiooni-/esitus-/rakenduskiht (L5–L7):** sessioonihaldus, andmete vormindus/krüpto/tihendus, rakendusprotokollide roll.
+- **pfSense** — tulemüürireeglid, blokeeringud, NAT ja portide suunamine, võrkudevaheline liiklus, DHCP staatilised liisingud ning IPsec site-to-site tunnel.
+- **Checkmk** — serverite ja teenuste monitooring ning pfSense jälgimine SNMP abil.
+- **Graylog** — Linuxi serverite ja pfSense'i logide keskne kogumine ja haldus.
+- **Ansible** — Checkmk agendi masspaigaldus ja automatiseeritud süsteemihaldus.
+- **OSI mudel ja võrgunduse alused** — kihid 1–7, kordamisküsimused ning võrgukaablid ja nende otsastamine.
 
-### 2) Praktika: pfSense (tulemüür, NAT, DHCP, VPN)
-- **Tulemüüri reeglid mitmes LAN-is:** erinevate võrkude interneti/teenuste lubamine-keelamine (HTTP/HTTPS, ICMP, SSH) ja segmentimine.
-- **Sisu blokeerimine:** näited, kuidas piirata ligipääsu (nt Facebook/Youtube) ja lubada ainult kindlat saiti.
-- **Portide suunamine / NAT:** avaliku aadressi kaudu sisemise veebiserveri kättesaadavaks tegemine.
-- **Võrkude vaheline suhtlus:** 3 LAN-i reeglistik, mis lubab/keelab liiklust võrkude vahel.
-- **DHCP:** erinevad alamvõrgud, DHCP vahemike planeerimine, erandid ning **staatilised DHCP liisingud**.
-- **IPsec site-to-site tunnel:** kahe võrgu ühendamine krüpteeritud tunneliga.
+## Materjalid
 
-### 3) Monitooring: Checkmk
-- **Checkmk server + agent:** infrastruktuuri monitoorimine (ressursid, teenused, käideldavus/uptime, trendid).
-- **Teenuste monitooring:** näited Nginx’i ja MariaDB jälgimisest.
-- **pfSense monitooring SNMP abil:** SNMP teenuse lubamine, vajalikud pordid (UDP/161, UDP/162) ja hosti lisamine Checkmk-s.
+### [pfSense tulemüür](pfsense-firewall/)
 
-### 4) Logihaldus / SIEM: Graylog
-- **Tsentraliseeritud logide kogumine:** logid Linuxi serveritest ja pfSense’ist ühte kohta.
-- **Miks kasulik:** kiirem tõrkeotsing, parem nähtavus ja turvasündmuste avastamine (nt ebaõnnestunud sisselogimised, tulemüüri blokeeringud).
+- [Tulemüüri põhiseadistus](pfsense-firewall/firewall-basics.md)
+- [Blokeeringud](pfsense-firewall/firewall-blocking.md)
+- [Portide suunamine ja NAT](pfsense-firewall/port-forwarding-nat.md)
+- [Võrkudevaheline suhtlus](pfsense-firewall/inter-network-communication.md)
+- [IPsec site-to-site tunnel](pfsense-firewall/ipsec-site-to-site.md)
+- [DHCP staatilised liisingud](pfsense-firewall/dhcp-static-leases.md)
 
-### 5) Automatiseerimine: Ansible
-- Näited Ansible seadistustest ja mõistetest (nt `host_key_checking = False`), eesmärgiga muuta administreerimine automatiseerituks.
-- Masshalduse idee: koguda/luua ühtne ülevaade hostidest ja kasutada seda automatiseerimisel.
+### [Monitooring ja logihaldus](monitoring-and-logging/)
 
-### 6) Kaablid ja tööriistad
-- Ülevaade võrgukaablitest (keerdpaar, koaksiaal, fiiberoptiline), nende kasutusaladest ja plussidest/miinustest.
-- RJ45/keystone valik ning tööriistad (krimpimistangid, kaablikoorija, punch-down tööriist, testijad) + testimise põhimõtted.
+- [Checkmk monitooring](monitoring-and-logging/checkmk-monitoring.md)
+- [pfSense monitooring SNMP abil](monitoring-and-logging/pfsense-snmp-monitoring.md)
+- [Graylogi logihaldus](monitoring-and-logging/graylog-log-management.md)
 
-## Miks see on kasulik?
-- **Õppimiseks ja kordamiseks:** OSI mudeli ning põhiprotokollide (Ethernet, IPv4, TCP/UDP, ARP, NAT) kiireks meenutamiseks.
-- **Praktiline „hands-on” kogemus:** tulemüüri reeglid, segmentimine, DHCP, NAT/portide suunamine ja IPsec on tüüpilised päris võrgu teemad.
-- **Ops töövoog:** monitooring (Checkmk) + logihaldus (Graylog) annavad hea baasi IT-taristu halduseks ja probleemide ennetamiseks.
-- **Automatiseerimine:** Ansible vähendab käsitööd ning aitab skaleerida haldust.
+### [Automatiseerimine](automation/)
 
-## Tehnoloogiad / märksõnad
-**pfSense, tulemüüri reeglid, NAT, portide suunamine, DHCP, IPsec VPN, SNMP, Checkmk, Graylog, Ansible, OSI mudel, Ethernet, IPv4, TCP/UDP**
+- [Ansible: Checkmk agendi paigaldamine](automation/ansible-checkmk-agent-installation.md)
 
----
+### [Võrgunduse teooria](networking-theory/)
 
-> Märkus: Repo sisaldab palju ekraanipilte ja kursuseülesannete dokumentatsiooni. See README on kokkuvõttev „portfoolio” vaade, et oleks kiiresti arusaadav, mida siin tehti ja miks see oluline on.
+- [OSI kiht 1: füüsiline kiht](networking-theory/osi-layer-1-physical.md)
+- [OSI kiht 2: andmelülikiht](networking-theory/osi-layer-2-data-link.md)
+- [OSI kiht 3: võrgukiht](networking-theory/osi-layer-3-network.md)
+- [OSI kiht 4: transpordikiht](networking-theory/osi-layer-4-transport.md)
+- [OSI kihid 5–7](networking-theory/osi-layers-5-7.md)
+- [Võrgunduse kordamisküsimused](networking-theory/networking-review-questions.md)
+- [Võrgukaablite leidmine ja otsastamine](networking-theory/network-cable-identification.md)
